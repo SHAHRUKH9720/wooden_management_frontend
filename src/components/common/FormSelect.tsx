@@ -185,6 +185,7 @@ export function FormSelect({
                 <input
                   ref={searchInputRef}
                   type="search"
+                  autoComplete="off"
                   value={searchQuery}
                   onChange={(event) => setSearchQuery(event.target.value)}
                   placeholder={searchPlaceholder}

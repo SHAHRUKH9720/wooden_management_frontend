@@ -53,7 +53,6 @@ interface CustomersLocationState {
 
 export function Customers() {
   const {
-    customers: storeCustomers,
     sales,
     addCustomer,
     editCustomer,
@@ -156,19 +155,6 @@ export function Customers() {
   const customerSummaries = useMemo(
     () => buildCustomerSummaries(customers, sales),
     [customers, sales],
-  )
-
-  const existingPhones = useMemo(
-    () => storeCustomers.map((customer) => customer.phone),
-    [storeCustomers],
-  )
-
-  const editExistingPhones = useMemo(
-    () =>
-      storeCustomers
-        .filter((customer) => customer.id !== editingCustomer?.id)
-        .map((customer) => customer.phone),
-    [storeCustomers, editingCustomer],
   )
 
   const handleSearchChange = (value: string) => {
@@ -421,9 +407,8 @@ export function Customers() {
             <button
               type="button"
               onClick={handleToggleSortOrder}
-              aria-label={`Sort customers by date created (${
-                sortOrder === 'desc' ? 'newest first' : 'oldest first'
-              })`}
+              aria-label={`Sort customers by date created (${sortOrder === 'desc' ? 'newest first' : 'oldest first'
+                })`}
               className="inline-flex items-center gap-1.5 rounded-lg border border-border-warm bg-surface px-3 py-1.5 text-xs font-medium text-charcoal transition-colors hover:bg-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/30"
             >
               {sortOrder === 'desc' ? (
@@ -445,9 +430,8 @@ export function Customers() {
                 ? 'Loading customers...'
                 : fetchError
                   ? 'Unable to load'
-                  : `${pagination.totalRecords} ${
-                      pagination.totalRecords === 1 ? 'customer' : 'customers'
-                    }${isSearching ? ' found' : ' total'}`}
+                  : `${pagination.totalRecords} ${pagination.totalRecords === 1 ? 'customer' : 'customers'
+                  }${isSearching ? ' found' : ' total'}`}
             </p>
           </div>
         </div>
@@ -535,7 +519,6 @@ export function Customers() {
         <CustomerForm
           onSubmit={handleAddCustomer}
           onCancel={() => setIsAddModalOpen(false)}
-          existingPhones={existingPhones}
         />
       </Modal>
 
@@ -555,7 +538,6 @@ export function Customers() {
             }}
             onSubmit={handleEditCustomer}
             onCancel={() => setEditingCustomer(null)}
-            existingPhones={editExistingPhones}
             submitLabel="Save Changes"
           />
         )}

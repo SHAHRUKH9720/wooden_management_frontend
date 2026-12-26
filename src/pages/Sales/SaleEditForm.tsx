@@ -156,7 +156,7 @@ export function SaleEditForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4">
+    <form onSubmit={handleSubmit} noValidate autoComplete="off" className="space-y-4">
       {submitError && (
         <div
           role="alert"
@@ -273,6 +273,7 @@ export function SaleEditForm({
         <textarea
           id={notesId}
           rows={2}
+          autoComplete="off"
           disabled={isSubmitting}
           value={notes}
           onChange={(event) => setNotes(event.target.value)}
@@ -282,11 +283,10 @@ export function SaleEditForm({
       </div>
 
       <div
-        className={`rounded-lg border p-3.5 ${
-          isDue
+        className={`rounded-lg border p-3.5 ${isDue
             ? 'border-amber-200 bg-amber-50/70'
             : 'border-border-warm bg-cream/65'
-        }`}
+          }`}
       >
         <div className="flex items-center justify-between gap-2">
           <span className="flex items-center gap-1.5 text-xs font-medium text-muted">
@@ -294,9 +294,8 @@ export function SaleEditForm({
             {isDue ? 'Total Bill (Due)' : 'Updated Payment Amount'}
           </span>
           <span
-            className={`text-base font-semibold tabular-nums ${
-              isDue ? 'text-amber-800' : 'text-forest'
-            }`}
+            className={`text-base font-semibold tabular-nums ${isDue ? 'text-amber-800' : 'text-forest'
+              }`}
           >
             {formatCurrency(totalAmount)}
           </span>

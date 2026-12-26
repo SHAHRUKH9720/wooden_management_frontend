@@ -23,6 +23,7 @@ export function SearchInput({
       />
       <input
         type="search"
+        autoComplete="off"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}

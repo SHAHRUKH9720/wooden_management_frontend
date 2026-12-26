@@ -58,7 +58,7 @@ export function MarkAsPaidModal({
       }
       maxWidthClass="max-w-md"
     >
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} autoComplete="off" className="space-y-4">
         <div className="flex items-center justify-between rounded-lg border border-border-warm bg-cream/60 px-4 py-3">
           <span className="text-sm font-medium text-muted">Amount to Collect</span>
           <span className="text-lg font-semibold tabular-nums text-forest">

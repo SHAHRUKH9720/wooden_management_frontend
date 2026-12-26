@@ -188,8 +188,8 @@ export function CustomerDetails() {
 
     const list = fetchState.purchaseHistory
       ? fetchState.purchaseHistory.map((item) =>
-          mapHistoryItemToSale(item, customer.id),
-        )
+        mapHistoryItemToSale(item, customer.id),
+      )
       : sales.filter((sale) => sale.customerId === customer.id)
 
     return [...list].sort((a, b) => {
@@ -253,14 +253,6 @@ export function CustomerDetails() {
     const startIndex = (safeCurrentPage - 1) * pageSize
     return filteredSales.slice(startIndex, startIndex + pageSize)
   }, [filteredSales, safeCurrentPage, pageSize])
-
-  const editExistingPhones = useMemo(
-    () =>
-      storeCustomers
-        .filter((item) => item.id !== customer?.id)
-        .map((item) => item.phone),
-    [storeCustomers, customer],
-  )
 
   const handleEditCustomer = async (data: CustomerFormData): Promise<void> => {
     if (!customer) return
@@ -791,10 +783,10 @@ export function CustomerDetails() {
                 onMarkAsPaid={
                   selectedSale.paymentMethod === 'due'
                     ? () => {
-                        const target = selectedSale
-                        setSelectedSale(null)
-                        setPayingSale(target)
-                      }
+                      const target = selectedSale
+                      setSelectedSale(null)
+                      setPayingSale(target)
+                    }
                     : undefined
                 }
               />
@@ -844,7 +836,6 @@ export function CustomerDetails() {
               }}
               onSubmit={handleEditCustomer}
               onCancel={() => setIsEditModalOpen(false)}
-              existingPhones={editExistingPhones}
               submitLabel="Save Changes"
             />
           </Modal>

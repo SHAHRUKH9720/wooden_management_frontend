@@ -10,7 +10,7 @@ import {
   Users,
   Wallet,
 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { EmptyState } from '../../components/common/EmptyState'
 import { PageHeader } from '../../components/common/PageHeader'
@@ -18,6 +18,7 @@ import { StatCard } from '../../components/common/StatCard'
 import { fetchDashboardStats } from '../../services/dashboardApi'
 import type { DashboardStats } from '../../types/dashboard.types'
 import { formatCurrency, formatNumber, formatWeight } from '../../utils/currency'
+import { DueSalesSection } from './DueSalesSection'
 
 interface DashboardFetchState {
   stats: DashboardStats | null
@@ -27,6 +28,8 @@ interface DashboardFetchState {
 
 export function Dashboard() {
   const [refreshKey, setRefreshKey] = useState(0)
+  const [showDueSales, setShowDueSales] = useState(false)
+  const dueSalesSectionRef = useRef<HTMLDivElement | null>(null)
   const [fetchState, setFetchState] = useState<DashboardFetchState>({
     stats: null,
     error: null,
@@ -73,6 +76,21 @@ export function Dashboard() {
 
   const isLoading = fetchState.loadedKey !== refreshKey
   const { stats, error } = fetchState
+
+  const handleToggleDueSales = () => {
+    setShowDueSales((prev) => {
+      const next = !prev
+      if (next) {
+        window.setTimeout(() => {
+          dueSalesSectionRef.current?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+          })
+        }, 50)
+      }
+      return next
+    })
+  }
 
   return (
     <section className="space-y-6">
@@ -198,9 +216,11 @@ export function Dashboard() {
             title="Due Sales Count"
             value={formatNumber(stats.dueSalesCount ?? 0)}
             subtitle={
-              (stats.dueSalesCount ?? 0) > 0
-                ? 'Unpaid transactions'
-                : 'No due sales'
+              showDueSales
+                ? 'Showing due sales below'
+                : (stats.dueSalesCount ?? 0) > 0
+                  ? 'Click to view unpaid bills'
+                  : 'No due sales'
             }
             icon={ReceiptIndianRupee}
             iconClassName={
@@ -208,6 +228,18 @@ export function Dashboard() {
                 ? 'bg-amber-100 text-amber-800'
                 : 'bg-cream text-muted'
             }
+            onClick={handleToggleDueSales}
+            isActive={showDueSales}
+          />
+        </div>
+      )}
+
+      {showDueSales && (
+        <div ref={dueSalesSectionRef} className="scroll-mt-6">
+          <DueSalesSection
+            refreshTrigger={refreshKey}
+            onClose={() => setShowDueSales(false)}
+            onSaleUpdated={() => setRefreshKey((prev) => prev + 1)}
           />
         </div>
       )}

@@ -15,6 +15,7 @@ export function FormInput({
   helperText,
   id,
   required,
+  autoComplete = 'off',
   className = '',
   ...props
 }: FormInputProps) {
@@ -40,6 +41,7 @@ export function FormInput({
       <input
         id={inputId}
         required={required}
+        autoComplete={autoComplete}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : helperText ? helperId : undefined}
         className={`w-full rounded-lg border bg-surface px-3.5 py-2.5 text-sm text-charcoal placeholder:text-muted/70 transition-colors focus:outline-none focus:ring-2 ${

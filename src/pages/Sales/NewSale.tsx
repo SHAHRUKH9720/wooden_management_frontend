@@ -45,7 +45,7 @@ export function NewSale() {
   const [customerId, setCustomerId] = useState(validInitialCustomerId)
   const [saleDate, setSaleDate] = useState(() => getTodayIsoDate())
   const [quantityInput, setQuantityInput] = useState('')
-  const [rateInput, setRateInput] = useState('')
+  const [rateInput, setRateInput] = useState('10')
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod | ''>('')
   const [paymentDate, setPaymentDate] = useState('')
   const [notes, setNotes] = useState('')
@@ -182,6 +182,7 @@ export function NewSale() {
         <form
           onSubmit={handleSubmit}
           noValidate
+          autoComplete="off"
           className="space-y-5 rounded-xl border border-border-warm bg-surface p-5 shadow-xs sm:p-6 lg:col-span-2"
         >
           {submitError && (
@@ -311,6 +312,7 @@ export function NewSale() {
             <textarea
               id={notesId}
               rows={3}
+              autoComplete="off"
               disabled={isSubmitting}
               value={notes}
               onChange={(event) => setNotes(event.target.value)}

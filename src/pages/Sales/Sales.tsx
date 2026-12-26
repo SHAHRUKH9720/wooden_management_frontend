@@ -573,6 +573,7 @@ export function Sales() {
             <label className="flex flex-col gap-1 text-xs font-medium text-muted">
               <span>Payment Method</span>
               <select
+                autoComplete="off"
                 value={paymentMethod}
                 onChange={(event) =>
                   handlePaymentMethodChange(event.target.value)
@@ -593,6 +594,7 @@ export function Sales() {
               <span>From Date</span>
               <input
                 type="date"
+                autoComplete="off"
                 value={startDate}
                 max={endDate || undefined}
                 onChange={(event) => handleStartDateChange(event.target.value)}
@@ -605,6 +607,7 @@ export function Sales() {
               <span>To Date</span>
               <input
                 type="date"
+                autoComplete="off"
                 value={endDate}
                 min={startDate || undefined}
                 onChange={(event) => handleEndDateChange(event.target.value)}

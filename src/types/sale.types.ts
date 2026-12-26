@@ -93,6 +93,8 @@ export interface SaleListParams {
   sortOrder?: SortOrder
 }
 
+export type DueSaleListParams = Omit<SaleListParams, 'paymentMethod'>
+
 export interface SaleListResponse {
   success: boolean
   data: ApiSale[]

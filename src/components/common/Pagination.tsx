@@ -68,6 +68,7 @@ export function Pagination({
         <label className="inline-flex items-center gap-2 text-xs">
           <span>Rows per page</span>
           <select
+            autoComplete="off"
             value={pageSize}
             onChange={(event) => onPageSizeChange(Number(event.target.value))}
             aria-label="Rows per page"

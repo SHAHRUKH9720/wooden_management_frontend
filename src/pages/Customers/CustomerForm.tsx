@@ -3,26 +3,22 @@ import { useId, useState } from 'react'
 import type { FormEvent } from 'react'
 import { FormInput } from '../../components/common/FormInput'
 import type { CustomerFormData } from '../../types/customer.types'
-import { normalizePhone } from '../../utils/calculations'
 
 interface CustomerFormProps {
   onSubmit: (data: CustomerFormData) => Promise<void>
   onCancel: () => void
   initialValues?: CustomerFormData
-  existingPhones?: string[]
   submitLabel?: string
 }
 
 interface FormErrors {
   name?: string
-  phone?: string
 }
 
 export function CustomerForm({
   onSubmit,
   onCancel,
   initialValues,
-  existingPhones = [],
   submitLabel = 'Save Customer',
 }: CustomerFormProps) {
   const notesId = useId()
@@ -37,27 +33,11 @@ export function CustomerForm({
   const validate = (): FormErrors => {
     const nextErrors: FormErrors = {}
     const trimmedName = name.trim()
-    const trimmedPhone = phone.trim()
-    const phoneDigits = normalizePhone(trimmedPhone)
 
     if (!trimmedName) {
       nextErrors.name = 'Customer name is required.'
     } else if (trimmedName.length < 2) {
       nextErrors.name = 'Name must be at least 2 characters.'
-    }
-
-    if (!trimmedPhone) {
-      nextErrors.phone = 'Phone number is required.'
-    } else if (phoneDigits.length < 10) {
-      nextErrors.phone = 'Enter a valid phone number with at least 10 digits.'
-    } else {
-      const lastTenDigits = phoneDigits.slice(-10)
-      const isDuplicate = existingPhones.some(
-        (existing) => normalizePhone(existing).slice(-10) === lastTenDigits,
-      )
-      if (isDuplicate) {
-        nextErrors.phone = 'A customer with this phone number already exists.'
-      }
     }
 
     return nextErrors
@@ -94,7 +74,7 @@ export function CustomerForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4">
+    <form onSubmit={handleSubmit} noValidate autoComplete="off" className="space-y-4">
       {submitError && (
         <div
           role="alert"
@@ -112,7 +92,7 @@ export function CustomerForm({
           setName(event.target.value)
           if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }))
         }}
-        placeholder="e.g. Ravi Traders"
+        placeholder="Enter Customer Name"
         required
         disabled={isSubmitting}
         error={errors.name}
@@ -121,16 +101,13 @@ export function CustomerForm({
 
       <FormInput
         label="Phone Number"
-        type="tel"
+        type="text"
         value={phone}
         onChange={(event) => {
           setPhone(event.target.value)
-          if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }))
         }}
-        placeholder="e.g. +91 9876543210"
-        required
+        placeholder="Enter Phone Number"
         disabled={isSubmitting}
-        error={errors.phone}
       />
 
       <div>
@@ -146,10 +123,11 @@ export function CustomerForm({
         <textarea
           id={notesId}
           rows={3}
+          autoComplete="off"
           disabled={isSubmitting}
           value={notes}
           onChange={(event) => setNotes(event.target.value)}
-          placeholder="e.g. Prefers teak wood"
+          placeholder="Enter Notes"
           className="w-full resize-none rounded-lg border border-border-warm bg-surface px-3.5 py-2.5 text-sm text-charcoal placeholder:text-muted/70 transition-colors focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/15 disabled:cursor-not-allowed disabled:bg-cream/60 disabled:opacity-65"
         />
       </div>
