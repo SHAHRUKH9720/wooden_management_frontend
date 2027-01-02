@@ -95,8 +95,16 @@ export interface SaleListParams {
 
 export type DueSaleListParams = Omit<SaleListParams, 'paymentMethod'>
 
+export interface SaleListPaginationMeta extends PaginationMeta {
+  totalAmount?: number
+}
+
 export interface SaleListResponse {
   success: boolean
   data: ApiSale[]
-  pagination: PaginationMeta
+  totalAmount?: number
+  summary?: {
+    totalAmount?: number
+  }
+  pagination: SaleListPaginationMeta
 }

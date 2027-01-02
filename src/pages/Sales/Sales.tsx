@@ -45,6 +45,7 @@ import type {
   PaidPaymentMethod,
   PaymentMethod,
   Sale,
+  SaleListResponse,
 } from '../../types/sale.types'
 import { formatCurrency, formatWeight } from '../../utils/currency'
 import { formatDate } from '../../utils/date'
@@ -74,6 +75,19 @@ function formatSaleId(id: string): string {
   return id.length > 10 ? `#${id.slice(-8).toUpperCase()}` : id
 }
 
+function extractTotalAmount(response: SaleListResponse): number | null {
+  const candidates = [
+    response.totalAmount,
+    response.summary?.totalAmount,
+    response.pagination?.totalAmount,
+  ]
+  const found = candidates.find(
+    (value): value is number =>
+      typeof value === 'number' && Number.isFinite(value),
+  )
+  return found ?? null
+}
+
 export function Sales() {
   const { customers: storeCustomers, editSale, removeSale } = useStore()
   const location = useLocation()
@@ -85,6 +99,7 @@ export function Sales() {
 
   const [rows, setRows] = useState<SaleRow[]>([])
   const [pagination, setPagination] = useState<PaginationMeta>(DEFAULT_PAGINATION)
+  const [totalAmount, setTotalAmount] = useState<number | null>(null)
   const [searchQuery, setSearchQuery] = useState('')
   const [debouncedSearch, setDebouncedSearch] = useState('')
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod | ''>('')
@@ -163,6 +178,7 @@ export function Sales() {
 
         setRows(mappedRows)
         setPagination(response.pagination)
+        setTotalAmount(extractTotalAmount(response))
         setFetchError(null)
       } catch (error) {
         if (error instanceof DOMException && error.name === 'AbortError') {
@@ -175,6 +191,7 @@ export function Sales() {
             : 'Failed to load sales. Please try again.'
         setRows([])
         setPagination({ ...DEFAULT_PAGINATION, limit: pageSize })
+        setTotalAmount(null)
         setFetchError(message)
       } finally {
         if (isCurrent) {
@@ -557,13 +574,30 @@ export function Sales() {
               </button>
 
               <p className="text-xs font-medium text-muted">
-                {isLoading
-                  ? 'Loading sales...'
-                  : fetchError
-                    ? 'Unable to load'
-                    : `${pagination.totalRecords} ${
-                        pagination.totalRecords === 1 ? 'sale' : 'sales'
-                      }${hasActiveFilters ? ' found' : ' total'}`}
+                {isLoading ? (
+                  'Loading sales...'
+                ) : fetchError ? (
+                  'Unable to load'
+                ) : (
+                  <>
+                    {`${pagination.totalRecords} ${
+                      pagination.totalRecords === 1 ? 'sale' : 'sales'
+                    }${hasActiveFilters ? ' found' : ' total'}`}
+                    {totalAmount !== null && (
+                      <>
+                        <span
+                          className="mx-1.5 text-border-warm"
+                          aria-hidden="true"
+                        >
+                          ·
+                        </span>
+                        <span className="font-semibold tabular-nums text-forest">
+                          {formatCurrency(totalAmount)}
+                        </span>
+                      </>
+                    )}
+                  </>
+                )}
               </p>
             </div>
           </div>
